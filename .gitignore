@@ -1,0 +1,8 @@
+# Air temporary build directory
+tmp/
+
+# Air build binary (if generated in project root)
+main
+
+# Build logs
+build-errors.log
