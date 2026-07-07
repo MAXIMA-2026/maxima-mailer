@@ -5,11 +5,18 @@ import (
 	"mailer-api/internal/config"
 	"mailer-api/internal/models"
 	"github.com/resend/resend-go/v2"
+	"mailer-api/internal/mailer"
 )
+
+type WelcomeData struct {
+	BaseData 
+	Name 		string 
+	NIM			string
+}
 
 func SendWelcomeEmail(user *models.MahasiswaUser) error {
 	subject := "WELCOME TO MAXIMA 2026!"
-	html, err := RenderTemplate("welcome", WelcomeData{
+	html, err := mailer.RenderTemplate("welcome", WelcomeData{
 		BaseData: BaseData {
 			Preview: subject,
 		},

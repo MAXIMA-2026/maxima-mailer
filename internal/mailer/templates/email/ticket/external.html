@@ -1,0 +1,31 @@
+{{template "base" .}}
+
+{{define "content"}}
+
+<h2>Halo, {{.Name}}!</h2>
+
+<p>
+  Pembayaran kamu telah berhasil dikonfirmasi.
+</p>
+
+<p>
+  Berikut adalah tiket MAXIMA 2026 milikmu.
+</p>
+
+<p>
+  Mohon tunjukkan QR Code berikut saat proses check-in.
+</p>
+
+<p style="text-align:center;">
+  <img
+    src="{{.QRCodeURL}}"
+    width="220"
+    alt="Ticket QR Code"
+  />
+</p>
+
+<p>
+  Sampai jumpa di MAXIMA 2026!
+</p>
+
+{{end}}
