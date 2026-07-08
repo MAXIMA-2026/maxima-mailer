@@ -11,7 +11,7 @@ func SendTicket(id string, userType request.UserType) error {
 	switch userType {
 
 	case request.Internal:
-		ticket, err := models.GetTicketInternalByID(id)
+		ticket, err := models.GetTicketInternalByMahasiswaUserID(id)
 		if err != nil {
 			return err
 		}
