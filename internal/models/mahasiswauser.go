@@ -10,17 +10,18 @@ import (
 )
 
 type MahasiswaUser struct {
-	ID 			string 			`gorm:"primaryKey;type:uuid"`
-	NIM 		string 			`gorm:"uniqueIndex;not null"`
-	Name 		string 			`gorm:"not null"`
-	Email 		string			`gorm:"uniqueIndex;not null"`
-	Angkatan 	int				`gorm:"not null"`
-	Prodi 		string 			`gorm:"not null"`
-	Whatsapp	string 			`gorm:"not null"`
-	LineID 		string 			`gorm:"column:lineId;not null"`
-	CreatedAt	time.Time 
-	UpdatedAt	time.Time 
-	DeletedAt 	gorm.DeletedAt	`gorm:"index"`
+	ID        string    `gorm:"primaryKey;type:uuid"`
+	NIM       string    `gorm:"uniqueIndex;not null;type:varchar(255)"`
+	Email     string    `gorm:"uniqueIndex;not null;type:varchar(255)"`
+	Name      string    `gorm:"not null;type:varchar(255)"`
+	Angkatan  int       `gorm:"not null"`
+	Prodi     string    `gorm:"not null;type:varchar(255)"`
+	Whatsapp  string    `gorm:"not null;type:varchar(255)"`
+	LineID    string    `gorm:"column:lineId;not null;type:varchar(255)"`
+	Password  string    `gorm:"not null;type:varchar(255)"`
+
+	CreatedAt time.Time `gorm:"not null"`
+	UpdatedAt time.Time `gorm:"not null"`
 }
 
 // function to ovveride the default table name

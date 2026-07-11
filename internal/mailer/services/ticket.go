@@ -14,12 +14,23 @@ type InternalTicketData struct {
 	QRCodeURL string
 }
 
-type ExternalTicketData struct {
+type ReceiptItem struct {
+	Name     string
+	Price    int
+	Qty      int
+	Subtotal int
+}
+
+type ExternalReceiptData struct {
 	BaseData
 
-	Name string
+	Email string
+	Name  string
 
-	QRCodeURL string
+	Items      []ReceiptItem
+	TotalPrice int
+
+	TicketURL string
 }
 
 func SendInternalTicketEmail(ticket *models.TicketInternal) error {
@@ -41,21 +52,15 @@ func SendInternalTicketEmail(ticket *models.TicketInternal) error {
 	)
 }
 
-func SendExternalTicketEmail(ticket *models.TicketExternal) error {
+func SendExternalReceiptEmail(receipt ExternalReceiptData) error {
 
-	subject := "Tiket MAXIMA 2026"
+	subject := "Receipt MAXIMA 2026"
 
 	return sendTicketEmail(
-		ticket.Email,
+		receipt.Email,
 		subject,
-		"ticket/external",
-		ExternalTicketData{
-			BaseData: BaseData{
-				Preview: subject,
-			},
-			Name:      ticket.Name,
-			QRCodeURL: "",
-		},
+		"receipt/external",
+		receipt,
 	)
 }
 

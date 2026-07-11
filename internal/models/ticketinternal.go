@@ -1,8 +1,11 @@
 package models
 
 import (
+	"errors"
 	"mailer-api/internal/config"
 	"time"
+
+	"gorm.io/gorm"
 )
 
 type TicketInternal struct {
