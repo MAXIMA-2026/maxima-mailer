@@ -1,8 +1,11 @@
 package models
 
 import (
+	"errors"
 	"mailer-api/internal/config"
 	"time"
+
+	"gorm.io/gorm"
 )
 
 type TicketInternal struct {
@@ -26,12 +29,25 @@ func GetTicketInternalByID(id string) (*TicketInternal, error) {
 }
 
 // Get tickets by Mahasiswa User ID
-func GetTicketInternalByMahasiswaUserID(mahasiswaUserID string) ([]TicketInternal, error) {
+func GetTicketInternalByMahasiswaUserID(mahasiswaUserID string) (*TicketInternal, error) {
 	var tickets []TicketInternal
-	result := config.DB.
+
+	err := config.DB.
 		Where("mahasiswaUserId = ?", mahasiswaUserID).
-		Find(&tickets)
-	return tickets, result.Error
+		Limit(2).
+		Find(&tickets).Error
+	if err != nil {
+		return nil, err
+	}
+
+	switch len(tickets) {
+	case 0:
+		return nil, gorm.ErrRecordNotFound
+	case 1:
+		return &tickets[0], nil
+	default:
+		return nil, errors.New("multiple tickets found for mahasiswa user")
+	}
 }
 
 // Get all tickets

@@ -1,0 +1,82 @@
+{{template "base" .}}
+
+{{define "content"}}
+
+<h2>Halo, {{.Name}}!</h2>
+
+<p>
+  Pembayaran kamu telah berhasil dikonfirmasi.
+</p>
+
+<p>
+  Berikut adalah rincian pembelian tiket MAXIMA 2026 milikmu.
+</p>
+
+<table
+  width="100%"
+  cellpadding="10"
+  cellspacing="0"
+  style="border-collapse: collapse; border: 1px solid #e5e7eb;"
+>
+  <thead>
+    <tr style="background-color: #f3f4f6;">
+      <th align="left">Item</th>
+      <th align="center">Jumlah</th>
+      <th align="right">Harga</th>
+      <th align="right">Subtotal</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{range .Items}}
+    <tr>
+      <td>{{.Name}}</td>
+      <td align="center">{{.Qty}}</td>
+      <td align="right">{{rupiah .Price}}</td>
+      <td align="right">{{rupiah .Subtotal}}</td>
+    </tr>
+    {{end}}
+  </tbody>
+
+  <tfoot>
+    <tr>
+      <td colspan="3" align="right" style="padding-top: 16px;">
+        <strong>Total Pembayaran</strong>
+      </td>
+      <td align="right" style="padding-top: 16px;">
+        <strong>{{rupiah .TotalPrice}}</strong>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+
+<p style="margin-top: 24px;">
+  Kamu dapat mengakses seluruh tiket yang telah dibeli melalui tautan berikut.
+</p>
+
+<p style="text-align: center; margin: 24px 0;">
+  <a
+    href="{{.TicketURL}}"
+    style="
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+    "
+  >
+    Lihat Tiket Saya
+  </a>
+</p>
+
+<p>
+  Mohon simpan email ini sebagai bukti pembayaran.
+</p>
+
+<p>
+  Sampai jumpa di MAXIMA 2026!
+</p>
+
+{{end}}

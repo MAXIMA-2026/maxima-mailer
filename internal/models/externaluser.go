@@ -15,11 +15,10 @@ type ExternalUser struct {
 	Email     string         `gorm:"uniqueIndex;not null"`
 	CreatedAt time.Time
 	UpdatedAt time.Time
-	DeletedAt gorm.DeletedAt `gorm:"index"`
 }
 
 func (ExternalUser) TableName() string {
-	return "external_user"
+	return "external_users"
 }
 
 //Generate UUID If generate records
