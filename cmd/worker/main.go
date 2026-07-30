@@ -1,46 +1,29 @@
 package main
 
 import (
+	"context"
 	"log"
 	"mailer-api/internal/config"
-	"mailer-api/internal/queue"
-	// "mailer-api/internal/scheduler"
+
+	"mailer-api/internal/workers"
 
 	"github.com/joho/godotenv"
-	// "github.com/robfig/cron/v3"
 )
+
+/*
+	Base On Current Settings this worker accepted 3 workers at max (using goroutine)
+*/
 
 func main() {
 	if err := godotenv.Load(); err != nil {
 		log.Println("Warning: .env file not found, using environment variables")
- 	}
+	}
 
 	config.ConnectToDB()
 	config.InitResend()
 
-	err := config.ConnectRedis()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
 
-	if err != nil {
-		log.Fatal("Redis connection failed:", err)
-	}
-
-	queue.StartConsumer()
+	workers.StartPool(ctx, 3)
 }
-
-// func main() {
-// 	if err := godotenv.Load(); err != nil {
-// 		log.Println("Warning: .env file not found, using environment variables")
-// 	}
-
-// 	config.ConnectToDB()
-
-// 	c := cron.New()
-
-// 	if err := scheduler.Register(c); err != nil {
-// 		log.Fatal(err)
-// 	}
-
-// 	log.Println("Worker Started...")
-
-// 	select{}
-// }

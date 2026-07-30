@@ -11,8 +11,8 @@ type PanitiaAcceptanceData struct {
 }
 
 type OrganisatorAcceptanceData struct {
-	BaseData 
-	Name string 
+	BaseData
+	Name       string
 	Organisasi string
 }
 
@@ -39,7 +39,7 @@ func SendOrganisatorAcceptanceEmail(user *models.OrganisatorUser) error {
 			BaseData: BaseData{
 				Preview: "Accepted",
 			},
-			Name: user.Name,
+			Name:       user.Name,
 			Organisasi: user.Organisasi.NamaOrganisasi,
 		},
 	)

@@ -1,8 +1,8 @@
 package config
 
 import (
-	"strconv"
 	"fmt"
+	"strconv"
 )
 
 func GetTruePrice() (int, error) {

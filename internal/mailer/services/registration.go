@@ -6,25 +6,25 @@ import (
 )
 
 type InternalRegistrationData struct {
-    BaseData
-    Name string
-    NIM  string
+	BaseData
+	Name string
+	NIM  string
 }
 
 type ExternalRegistrationData struct {
-    BaseData
-    Name string
+	BaseData
+	Name string
 }
 
 type PanitiaRegistrationData struct {
-    BaseData
-    Name string
+	BaseData
+	Name string
 }
 
 type OrganisatorRegistrationData struct {
-    BaseData
-    Name         string
-    Organisasi   string
+	BaseData
+	Name       string
+	Organisasi string
 }
 
 func SendPanitiaRegistrationEmail(user *models.PanitiaUser) error {
@@ -50,7 +50,7 @@ func SendOrganisatorRegistrationEmail(user *models.OrganisatorUser) error {
 			BaseData: BaseData{
 				Preview: "Welcome!",
 			},
-			Name: user.Name,
+			Name:       user.Name,
 			Organisasi: user.Organisasi.NamaOrganisasi,
 		},
 	)
@@ -66,10 +66,10 @@ func SendInternalRegistrationEmail(user *models.MahasiswaUser) error {
 				Preview: "Welcome!",
 			},
 			Name: user.Name,
-			NIM: user.NIM,
+			NIM:  user.NIM,
 		},
 	)
-} 
+}
 
 func SendExternalRegistrationEmail(user *models.ExternalUser) error {
 	return sendRegistrationEmail(
@@ -86,15 +86,15 @@ func SendExternalRegistrationEmail(user *models.ExternalUser) error {
 }
 
 func sendRegistrationEmail(
-    to string,
-    subject string,
-    template string,
-    data any,
+	to string,
+	subject string,
+	template string,
+	data any,
 ) error {
-    html, err := mailer.RenderTemplate(template, data)
-    if err != nil {
-        return err
-    }
+	html, err := mailer.RenderTemplate(template, data)
+	if err != nil {
+		return err
+	}
 
-    return mailer.SendEmail([]string{to}, subject, html)
+	return mailer.SendEmail([]string{to}, subject, html)
 }

@@ -1,6 +1,6 @@
 package services
 
 type BaseData struct {
-    Preview  string
-    BannerURL string
+	Preview   string
+	BannerURL string
 }

@@ -51,24 +51,16 @@
 </table>
 
 <p style="margin-top: 24px;">
-  Kamu dapat mengakses seluruh tiket yang telah dibeli melalui tautan berikut.
+  Berikut adalah QR Code tiket kamu. Tunjukkan QR Code ini saat masuk ke lokasi acara.
 </p>
 
-<p style="text-align: center; margin: 24px 0;">
-  <a
-    href="{{.TicketURL}}"
-    style="
-      display: inline-block;
-      padding: 12px 24px;
-      background-color: #2563eb;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
-      font-weight: bold;
-    "
-  >
-    Lihat Tiket Saya
-  </a>
+<p style="margin-top: 24px;">
+  {{if eq .TicketCount 1}}
+  Tiket kamu (dengan QR Code) telah dilampirkan pada email ini dalam bentuk PDF.
+  {{else}}
+  {{.TicketCount}} tiket kamu (masing-masing dengan QR Code) telah dilampirkan pada email ini dalam bentuk PDF terpisah.
+  {{end}}
+  Tunjukkan QR Code pada PDF tersebut saat masuk ke lokasi acara.
 </p>
 
 <p>

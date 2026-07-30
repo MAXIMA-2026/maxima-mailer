@@ -9,7 +9,7 @@ import (
 )
 
 func SendRegistration(c *gin.Context) {
-	var req request.RegistrationRequest
+	var req request.RegistrationPayload
 
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.BadRequest(c, err.Error())

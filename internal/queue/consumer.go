@@ -2,70 +2,61 @@ package queue
 
 import (
 	"encoding/json"
+	"errors"
 	"log"
-	"mailer-api/internal/config"
+	"os"
+
+	"mailer-api/internal/models"
+
+	"github.com/resend/resend-go/v2"
 )
 
-const QueueName = "maxima:mailer:queue"
-const ProcessingName = "maxima:mailer:processing"
+// isRetryable is a whitelist: only errors we can positively identify as
+// transient are retried. Everything else — including generic Resend
+// validation/server errors, which the SDK doesn't type distinctly — is
+// treated as permanent, since we can't safely tell them apart.
+func isRetryable(err error) bool {
+	var rl *resend.RateLimitError
+	if errors.As(err, &rl) {
+		return true // 429s are always safe to retry
+	}
+	return false
+}
 
-func StartConsumer() {
-	for {
-		log.Println("Waiting for mail jobs...")
+func ProcessJob(job *models.MailJob, maxAttempts int) {
+	var parsed Job
+	if err := json.Unmarshal(job.Payload, &parsed); err != nil {
+		log.Println("Invalid job payload:", err)
+		if markErr := models.MarkJobFailed(job.ID, job.Attempts, maxAttempts, "invalid payload: "+err.Error()); markErr != nil {
+			log.Println("Failed to record invalid-payload failure:", markErr)
+		}
+		return
+	}
 
-		result, err := config.Redis.BLMove(
-			config.Ctx,
-			QueueName,
-			ProcessingName,
-			"RIGHT",
-			"LEFT",
-			0,
-		).Result()
+	if err := handleJob(parsed); err != nil {
+		log.Println("Job failed:", err)
 
-		if err != nil {
-			log.Println("Redis error:", err)
-			continue
+		effectiveMaxAttempts := maxAttempts
+		if !isRetryable(err) {
+			// Force it to "used up" so MarkJobFailed treats it as final
+			effectiveMaxAttempts = job.Attempts
 		}
 
-		var job Job
-
-		err = json.Unmarshal(
-			[]byte(result),
-			&job,
-		)
-
-		if err != nil {
-			log.Println("Invalid Job:", err)
-
-			removeProcessingJob(result)
-
-			continue
+		if markErr := models.MarkJobFailed(job.ID, job.Attempts, effectiveMaxAttempts, err.Error()); markErr != nil {
+			log.Println("Failed to record job failure:", markErr)
 		}
+		return
+	}
 
-
-		err = handleJob(job)
-
-		if err != nil {
-			log.Println("Job failed: ", err)
-
-			continue
-		}
-
-		removeProcessingJob(result)
+	if err := models.MarkJobSucceeded(job.ID); err != nil {
+		log.Println("Failed to mark job succeeded:", err)
 	}
 }
 
-func removeProcessingJob(job string) {
-
-	_, err := config.Redis.LRem(
-		config.Ctx,
-		ProcessingName,
-		1,
-		job,
-	).Result()
-
+func workerIdentity() string {
+	host, err := os.Hostname()
 	if err != nil {
-		log.Println("Failed removing processing job:", err)
+		return "worker-unknown"
 	}
+	return host
 }
-

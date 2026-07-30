@@ -9,12 +9,12 @@ import (
 )
 
 type TicketInternal struct {
-	ID string `gorm:"primaryKey;type:uuid"`
-	MahasiswaUserID string `gorm:"column:mahasiswaUserId;type:uuid;not null"`
-	MahasiswaUser MahasiswaUser `gorm:"foreignKey:MahasiswaUserID"`
-	CheckedInAt *time.Time `gorm:"column:checkedInAt"`
-	CreatedAt time.Time
-	UpdatedAt time.Time
+	ID              string        `gorm:"primaryKey;type:uuid"`
+	MahasiswaUserID string        `gorm:"column:mahasiswaUserId;type:uuid;not null"`
+	MahasiswaUser   MahasiswaUser `gorm:"foreignKey:MahasiswaUserID"`
+	CheckedInAt     *time.Time    `gorm:"column:checkedInAt"`
+	CreatedAt       time.Time
+	UpdatedAt       time.Time
 }
 
 func (TicketInternal) TableName() string {

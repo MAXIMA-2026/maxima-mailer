@@ -8,7 +8,7 @@ import (
 )
 
 func RegisterReminderCron(c *cron.Cron) error {
-	// 
+	//
 	_, err := c.AddFunc("0 9 * * *", func() {
 		log.Println("[CRON] Running Reminder Emails...")
 

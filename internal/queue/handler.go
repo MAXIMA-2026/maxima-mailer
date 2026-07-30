@@ -1,104 +1,26 @@
 package queue
 
 import (
-	"errors"
-	"log"
-	"mailer-api/internal/dto/request"
-	"mailer-api/internal/services"
 	"encoding/json"
+	"errors"
 )
 
+var ErrUnknownMailType = errors.New("unknown mail type")
+
+// Handler Function is what every mail type provides
+type HandlerFunc func(json.RawMessage) error
+
+// registry is populated by registerHandlers() below (or via init()s in each file)
+var registry = map[MailType]HandlerFunc{}
+
+func register(t MailType, h HandlerFunc) {
+	registry[t] = h
+}
+
 func handleJob(job Job) error {
-	switch job.Type {
-	case "INTERNAL_REGISTRATION":
-		var payload RegistrationPayload
-
-		err := json.Unmarshal(
-			job.Payload,
-			&payload,
-		)
-
-		if err != nil {
-			return err
-		}
-
-		err = services.SendRegistration(payload.UserID, request.Internal)
-
-		if err != nil {
-			return err
-		}
-
-		log.Println("Internal registration email sent successfully for", payload.UserID)
-
-		return nil
-
-	case "EXTERNAL_REGISTRATION":
-		 var payload RegistrationPayload
-
-		err := json.Unmarshal(
-			job.Payload,
-			&payload,
-		)
-
-		if err != nil {
-			return err
-		}
-
-		err = services.SendRegistration(payload.UserID, request.External)
-
-		if err != nil {
-			return err
-		}
-
-		log.Println("Internal registration email sent successfully for", payload.UserID)
-
-		return nil
-
-	case "ORGANISATOR_REGISTRATION":
-		 var payload RegistrationPayload
-
-		err := json.Unmarshal(
-			job.Payload,
-			&payload,
-		)
-
-		if err != nil {
-			return err
-		}
-
-		err = services.SendRegistration(payload.UserID, request.Organisator)
-
-		if err != nil {
-			return err
-		}
-
-		log.Println("Internal registration email sent successfully for", payload.UserID)
-
-		return nil
-
-	case "PANITIA_REGISTRATION":
-		 var payload RegistrationPayload
-
-		err := json.Unmarshal(
-			job.Payload,
-			&payload,
-		)
-
-		if err != nil {
-			return err
-		}
-
-		err = services.SendRegistration(payload.UserID, request.Panitia)
-
-		if err != nil {
-			return err
-		}
-
-		log.Println("Internal registration email sent successfully for", payload.UserID)
-
-		return nil
-
-	default: 
-		return errors.New("Unknown mail type!")
+	handler, ok := registry[job.Type]
+	if !ok {
+		return ErrUnknownMailType
 	}
+	return handler(job.Payload)
 }
