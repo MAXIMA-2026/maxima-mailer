@@ -1,14 +1,14 @@
 package models
 
 import (
-	"time"
 	"mailer-api/internal/config"
+	"time"
 )
 
 type Organisasi struct {
-	ID               int                `gorm:"primaryKey;autoIncrement"`
-	NamaOrganisasi   string             `gorm:"column:namaOrganisasi;uniqueIndex;not null"`
-	OrganisatorUsers []OrganisatorUser  `gorm:"foreignKey:OrganisasiID"`
+	ID               int               `gorm:"primaryKey;autoIncrement"`
+	NamaOrganisasi   string            `gorm:"column:namaOrganisasi;uniqueIndex;not null"`
+	OrganisatorUsers []OrganisatorUser `gorm:"foreignKey:OrganisasiID"`
 
 	CreatedAt time.Time
 	UpdatedAt time.Time

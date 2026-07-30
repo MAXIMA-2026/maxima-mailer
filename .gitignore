@@ -6,3 +6,7 @@ main
 
 # Build logs
 build-errors.log
+
+.env
+
+.vscode

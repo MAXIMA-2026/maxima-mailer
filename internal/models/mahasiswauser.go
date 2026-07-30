@@ -10,61 +10,62 @@ import (
 )
 
 type MahasiswaUser struct {
-	ID 			string 			`gorm:"primaryKey;type:uuid"`
-	NIM 		string 			`gorm:"uniqueIndex;not null"`
-	Name 		string 			`gorm:"not null"`
-	Email 		string			`gorm:"uniqueIndex;not null"`
-	Angkatan 	int				`gorm:"not null"`
-	Prodi 		string 			`gorm:"not null"`
-	Whatsapp	string 			`gorm:"not null"`
-	LineID 		string 			`gorm:"column:lineId;not null"`
-	CreatedAt	time.Time 
-	UpdatedAt	time.Time 
-	DeletedAt 	gorm.DeletedAt	`gorm:"index"`
+	ID       string `gorm:"primaryKey;type:uuid"`
+	NIM      string `gorm:"uniqueIndex;not null;type:varchar(255)"`
+	Email    string `gorm:"uniqueIndex;not null;type:varchar(255)"`
+	Name     string `gorm:"not null;type:varchar(255)"`
+	Angkatan int    `gorm:"not null"`
+	Prodi    string `gorm:"not null;type:varchar(255)"`
+	Whatsapp string `gorm:"not null;type:varchar(255)"`
+	LineID   string `gorm:"column:lineId;not null;type:varchar(255)"`
+	Password string `gorm:"not null;type:varchar(255)"`
+
+	CreatedAt time.Time `gorm:"not null"`
+	UpdatedAt time.Time `gorm:"not null"`
 }
 
 // function to ovveride the default table name
 func (MahasiswaUser) TableName() string {
-    return "mahasiswa_users"
+	return "mahasiswa_users"
 }
 
 func (m *MahasiswaUser) BeforeCreate(tx *gorm.DB) error {
-    if m.ID == "" {
-        m.ID = uuid.New().String()
-    }
-    return nil
+	if m.ID == "" {
+		m.ID = uuid.New().String()
+	}
+	return nil
 }
 
 // CRUD
 
-func CreateMahasiswaUser (u *MahasiswaUser) error {
+func CreateMahasiswaUser(u *MahasiswaUser) error {
 	return config.DB.Create(u).Error
 }
 
 func GetMahasiswaUserByID(id string) (*MahasiswaUser, error) {
-    var u MahasiswaUser
-    result := config.DB.First(&u, "id = ?", id)
-    return &u, result.Error
+	var u MahasiswaUser
+	result := config.DB.First(&u, "id = ?", id)
+	return &u, result.Error
 }
 
 func GetMahasiswaUserByEmail(email string) (*MahasiswaUser, error) {
-    var u MahasiswaUser
-    result := config.DB.Where("email = ?", email).First(&u)
-    return &u, result.Error
+	var u MahasiswaUser
+	result := config.DB.Where("email = ?", email).First(&u)
+	return &u, result.Error
 }
 
 func GetAllMahasiswaUsers() ([]MahasiswaUser, error) {
-    var users []MahasiswaUser
-    result := config.DB.Find(&users)
-    return users, result.Error
+	var users []MahasiswaUser
+	result := config.DB.Find(&users)
+	return users, result.Error
 }
 
 func UpdateMahasiswaUser(id string, updates map[string]any) error {
-    return config.DB.Model(&MahasiswaUser{}).
-        Where("id = ?", id).
-        Updates(updates).Error
+	return config.DB.Model(&MahasiswaUser{}).
+		Where("id = ?", id).
+		Updates(updates).Error
 }
 
 func DeleteMahasiswaUser(id string) error {
-    return config.DB.Where("id = ?", id).Delete(&MahasiswaUser{}).Error
+	return config.DB.Where("id = ?", id).Delete(&MahasiswaUser{}).Error
 }

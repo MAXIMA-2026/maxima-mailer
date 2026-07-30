@@ -1,30 +1,30 @@
 package models
 
 import (
-	"time"
 	"mailer-api/internal/config"
+	"time"
 )
 
 type OrganisatorUser struct {
-	ID            string `gorm:"primaryKey;type:uuid"`
+	ID string `gorm:"primaryKey;type:uuid"`
 
-	NIM           string `gorm:"column:nim;uniqueIndex;not null"`
-	Name          string `gorm:"column:name;not null"`
+	NIM  string `gorm:"column:nim;uniqueIndex;not null"`
+	Name string `gorm:"column:name;not null"`
 
-	OrganisasiID  int `gorm:"column:organisasiId;not null"`
+	OrganisasiID int `gorm:"column:organisasiId;not null"`
 
-	Organisasi    Organisasi `gorm:"foreignKey:OrganisasiID"`
+	Organisasi Organisasi `gorm:"foreignKey:OrganisasiID"`
 
-	Email         string `gorm:"column:email;uniqueIndex;not null"`
+	Email string `gorm:"column:email;uniqueIndex;not null"`
 
-	IsVerified    bool `gorm:"column:isVerified;not null"`
+	IsVerified bool `gorm:"column:isVerified;not null"`
 
-	AcceptedAt    *time.Time `gorm:"column:acceptedAt"`
+	AcceptedAt *time.Time `gorm:"column:acceptedAt"`
 
-	Password      string `gorm:"column:password;not null"`
+	Password string `gorm:"column:password;not null"`
 
-	CreatedAt     time.Time
-	UpdatedAt     time.Time
+	CreatedAt time.Time
+	UpdatedAt time.Time
 }
 
 func (OrganisatorUser) TableName() string {
@@ -66,4 +66,3 @@ func GetOrganisatorUserWithOrganisasi(id string) (*OrganisatorUser, error) {
 		First(&u, "id = ?", id)
 	return &u, result.Error
 }
-

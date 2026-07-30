@@ -1,0 +1,74 @@
+{{template "base" .}}
+
+{{define "content"}}
+
+<h2>Halo, {{.Name}}!</h2>
+
+<p>
+  Pembayaran kamu telah berhasil dikonfirmasi.
+</p>
+
+<p>
+  Berikut adalah rincian pembelian tiket MAXIMA 2026 milikmu.
+</p>
+
+<table
+  width="100%"
+  cellpadding="10"
+  cellspacing="0"
+  style="border-collapse: collapse; border: 1px solid #e5e7eb;"
+>
+  <thead>
+    <tr style="background-color: #f3f4f6;">
+      <th align="left">Item</th>
+      <th align="center">Jumlah</th>
+      <th align="right">Harga</th>
+      <th align="right">Subtotal</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{range .Items}}
+    <tr>
+      <td>{{.Name}}</td>
+      <td align="center">{{.Qty}}</td>
+      <td align="right">{{rupiah .Price}}</td>
+      <td align="right">{{rupiah .Subtotal}}</td>
+    </tr>
+    {{end}}
+  </tbody>
+
+  <tfoot>
+    <tr>
+      <td colspan="3" align="right" style="padding-top: 16px;">
+        <strong>Total Pembayaran</strong>
+      </td>
+      <td align="right" style="padding-top: 16px;">
+        <strong>{{rupiah .TotalPrice}}</strong>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+
+<p style="margin-top: 24px;">
+  Berikut adalah QR Code tiket kamu. Tunjukkan QR Code ini saat masuk ke lokasi acara.
+</p>
+
+<p style="margin-top: 24px;">
+  {{if eq .TicketCount 1}}
+  Tiket kamu (dengan QR Code) telah dilampirkan pada email ini dalam bentuk PDF.
+  {{else}}
+  {{.TicketCount}} tiket kamu (masing-masing dengan QR Code) telah dilampirkan pada email ini dalam bentuk PDF terpisah.
+  {{end}}
+  Tunjukkan QR Code pada PDF tersebut saat masuk ke lokasi acara.
+</p>
+
+<p>
+  Mohon simpan email ini sebagai bukti pembayaran.
+</p>
+
+<p>
+  Sampai jumpa di MAXIMA 2026!
+</p>
+
+{{end}}

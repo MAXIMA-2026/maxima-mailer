@@ -22,20 +22,20 @@ func SendWelcomeEmail(c *gin.Context) {
 
 	user, err := models.GetMahasiswaUserByID(req.ID)
 	if err != nil {
-		c.JSON(http.StatusNotFound, gin.H {
+		c.JSON(http.StatusNotFound, gin.H{
 			"message": "Mahasiswa Not Found",
 		})
 		return
 	}
 
 	if err := services.SendWelcomeEmail(user); err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H {
+		c.JSON(http.StatusInternalServerError, gin.H{
 			"message": err.Error(),
 		})
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H {
+	c.JSON(http.StatusOK, gin.H{
 		"message": "Welcome email sent successfully!",
 	})
 }

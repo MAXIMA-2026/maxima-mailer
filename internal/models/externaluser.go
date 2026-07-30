@@ -3,26 +3,26 @@ package models
 import (
 	"time"
 
+	"mailer-api/internal/config"
+
 	"github.com/google/uuid"
 	"gorm.io/gorm"
-	"mailer-api/internal/config"
 )
 
 type ExternalUser struct {
-	ID        string         `gorm:"primaryKey;type:uuid"`
-	GoogleID  string         `gorm:"column:googleId;uniqueIndex;not null"`
-	Name      string         `gorm:"not null"`
-	Email     string         `gorm:"uniqueIndex;not null"`
+	ID        string `gorm:"primaryKey;type:uuid"`
+	GoogleID  string `gorm:"column:googleId;uniqueIndex;not null"`
+	Name      string `gorm:"not null"`
+	Email     string `gorm:"uniqueIndex;not null"`
 	CreatedAt time.Time
 	UpdatedAt time.Time
-	DeletedAt gorm.DeletedAt `gorm:"index"`
 }
 
 func (ExternalUser) TableName() string {
-	return "external_user"
+	return "external_users"
 }
 
-//Generate UUID If generate records
+// Generate UUID If generate records
 func (u *ExternalUser) BeforeCreate(tx *gorm.DB) error {
 	if u.ID == "" {
 		u.ID = uuid.New().String()
@@ -30,7 +30,7 @@ func (u *ExternalUser) BeforeCreate(tx *gorm.DB) error {
 	return nil
 }
 
-//CRUD  (Mostly Just Read)
+// CRUD  (Mostly Just Read)
 // Get by ID
 func GetExternalUserByID(id string) (*ExternalUser, error) {
 	var u ExternalUser

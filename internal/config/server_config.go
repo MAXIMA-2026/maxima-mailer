@@ -5,7 +5,7 @@ import (
 )
 
 // This will be stored globally (Front upper case means public)
-var Port string 
+var Port string
 var Mode string
 
 func LoadServerConfig() {
@@ -16,7 +16,7 @@ func LoadServerConfig() {
 
 	Mode = mustGetEnv("MODE")
 
-	Port = ":" + rawPort 
+	Port = ":" + rawPort
 
 	log.Printf("Server configuration using port : %s", Port)
 }

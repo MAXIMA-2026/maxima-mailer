@@ -6,16 +6,16 @@ import (
 )
 
 type TicketExternal struct {
-	ID string `gorm:"primaryKey;type:uuid"`
-	ExternalUserID string `gorm:"column:externalUserId;type:uuid;not null"`
-	ExternalUser ExternalUser `gorm:"foreignKey:ExternalUserID"`
-	Name string `gorm:"column:name;not null"`
-	Email string `gorm:"column:email;not null"`
-	Whatsapp string `gorm:"column:whatsapp;not null"`
-	PaidAt *time.Time `gorm:"column:paidAt"`
-	CheckedInAt *time.Time `gorm:"column:checkedInAt"`
-	CreatedAt time.Time
-	UpdatedAt time.Time
+	ID             string       `gorm:"primaryKey;type:uuid"`
+	ExternalUserID string       `gorm:"column:externalUserId;type:uuid;not null"`
+	ExternalUser   ExternalUser `gorm:"foreignKey:ExternalUserID"`
+	Name           string       `gorm:"column:name;not null"`
+	Email          string       `gorm:"column:email;not null"`
+	Whatsapp       string       `gorm:"column:whatsapp;not null"`
+	PaidAt         *time.Time   `gorm:"column:paidAt"`
+	CheckedInAt    *time.Time   `gorm:"column:checkedInAt"`
+	CreatedAt      time.Time
+	UpdatedAt      time.Time
 }
 
 func (TicketExternal) TableName() string {
