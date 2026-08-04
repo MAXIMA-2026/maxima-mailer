@@ -14,36 +14,36 @@
 
 <table
   width="100%"
-  cellpadding="10"
+  cellpadding="8"
   cellspacing="0"
-  style="border-collapse: collapse; border: 1px solid #e5e7eb;"
+  style="border-collapse: collapse; border: 1px solid #e5e7eb; width: 100%; max-width: 100%; font-size: 14px;"
 >
   <thead>
     <tr style="background-color: #f3f4f6;">
-      <th align="left">Item</th>
-      <th align="center">Jumlah</th>
-      <th align="right">Harga</th>
-      <th align="right">Subtotal</th>
+      <th align="left" style="padding: 8px;">Item</th>
+      <th align="center" style="padding: 8px;">Jumlah</th>
+      <th align="right" style="padding: 8px;">Harga</th>
+      <th align="right" style="padding: 8px;">Subtotal</th>
     </tr>
   </thead>
 
   <tbody>
     {{range .Items}}
     <tr>
-      <td>{{.Name}}</td>
-      <td align="center">{{.Qty}}</td>
-      <td align="right">{{rupiah .Price}}</td>
-      <td align="right">{{rupiah .Subtotal}}</td>
+      <td style="padding: 8px; word-break: break-word; overflow-wrap: break-word;">{{.Name}}</td>
+      <td align="center" style="padding: 8px;">{{.Qty}}</td>
+      <td align="right" style="padding: 8px;">{{rupiah .Price}}</td>
+      <td align="right" style="padding: 8px;">{{rupiah .Subtotal}}</td>
     </tr>
     {{end}}
   </tbody>
 
   <tfoot>
     <tr>
-      <td colspan="3" align="right" style="padding-top: 16px;">
+      <td colspan="3" align="right" style="padding: 8px; padding-top: 16px;">
         <strong>Total Pembayaran</strong>
       </td>
-      <td align="right" style="padding-top: 16px;">
+      <td align="right" style="padding: 8px; padding-top: 16px;">
         <strong>{{rupiah .TotalPrice}}</strong>
       </td>
     </tr>

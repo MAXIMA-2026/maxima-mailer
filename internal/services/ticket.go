@@ -46,7 +46,7 @@ func SendExternalTicketManualPayment(
 	}
 
 	items := []mailer.ReceiptItem{
-		{Name: "MAXIMA 2026 Ticket", Price: unitPrice, Qty: 1, Subtotal: unitPrice},
+		{Name: "SAIL Ticket", Price: unitPrice, Qty: 1, Subtotal: unitPrice},
 	}
 
 	return mailer.SendExternalReceiptEmail(
@@ -85,7 +85,7 @@ func SendExternalTicketOrderPaid(
 		}
 
 		items = append(items, mailer.ReceiptItem{
-			Name: "MAXIMA 2026 Ticket", Price: unitPrice, Qty: 1, Subtotal: unitPrice,
+			Name: "SAIL Ticket", Price: unitPrice, Qty: 1, Subtotal: unitPrice,
 		})
 		qrCodes = append(qrCodes, qrCode)
 	}

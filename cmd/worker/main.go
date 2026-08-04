@@ -22,8 +22,13 @@ func main() {
 	config.ConnectToDB()
 	config.InitResend()
 
+	workerCount, err := config.GetWorkersAmount()
+	if err != nil {
+		log.Fatal("No valid worker count!")
+	}
+
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	workers.StartPool(ctx, 3)
+	workers.StartPool(ctx, workerCount)
 }
