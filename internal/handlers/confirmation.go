@@ -9,14 +9,14 @@ import (
 )
 
 func SendReview(c *gin.Context) {
-	var req request.ConfirmationRequest
+	var req request.ConfirmationPayload
 
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.BadRequest(c, err.Error())
 		return
 	}
 
-	if err := services.SendConfirmation(req.ID, req.UserType, req.Status); err != nil {
+	if err := services.SendConfirmation(req.UserID, req.UserType, req.Status); err != nil {
 		response.InternalServerError(c, err.Error())
 		return
 	}

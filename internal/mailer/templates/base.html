@@ -17,67 +17,59 @@
       <td align="center">
 
         <!-- Main container -->
-        <table style="padding: 16px; background-color: white; border-radius: 8px; max-width: 600px; width: 100%;" cellpadding="0" cellspacing="0">
+        <table style="background-color: white; border-radius: 12px; max-width: 600px; width: 100%; overflow: hidden; box-shadow: 0 2px 8px rgba(15, 42, 67, 0.08); border: 1px solid #E4E7EB;" cellpadding="0" cellspacing="0">
 
-          <!-- Logo + Banner -->
+          <!-- Top accent bar -->
           <tr>
-            <td align="center">
+            <td style="background-color: #D32F2F; height: 6px; line-height: 6px; font-size: 0;">&nbsp;</td>
+          </tr>
+
+
+          <!-- Banner -->
+          <tr>
+            <td align="center" style="padding: 16px 16px 16px 16px;">
               <img
-                src="https://cdn.maximaumn.id/email/logo.png"
-                style="height: 200px; margin: auto; display: block;"
-                alt="MAXIMA Logo"
-              />
-              {{if .BannerURL}}
-              <img
-                src="{{.BannerURL}}"
-                style="height: 200px; margin: auto; display: block;"
+                src="https://assets.maximaumn.com/femxm/2026-v1/logontitle.png"
+                style="width: 100%; max-width: 500px; height: auto; display: block; margin: auto; border-radius: 8px;"
                 alt="Banner"
               />
-              {{end}}
             </td>
           </tr>
 
           <!-- Divider -->
           <tr>
-            <td>
-              <hr style="margin-top: 16px; border-color: rgb(209,213,219); margin-bottom: 16px; border-top-width: 3px; width: 90%;" />
+            <td style="padding: 0 24px;">
+              <hr style="margin: 0 0 20px 0; border: none; border-top: 2px solid #F0C93B; width: 60px; margin-left: auto; margin-right: auto;" />
             </td>
           </tr>
 
           <!-- Content -->
           <tr>
-            <td style="color: #615454;">
+            <td style="color: #000000; padding: 0 28px; font-size: 15px; line-height: 1.6;">
               {{template "content" .}}
             </td>
           </tr>
 
           <!-- Sign off -->
           <tr>
-            <td>
-              <p style="text-align: right;">
+            <td style="padding: 8px 28px 24px 28px;">
+              <p style="text-align: right; color: #000000; font-style: italic; margin: 0;">
                 Salam hangat,<br>
-                Captain Max!
+                <strong>Captain Max!</strong>
               </p>
-            </td>
-          </tr>
-
-          <!-- Divider -->
-          <tr>
-            <td>
-              <hr style="margin-top: 16px; border-color: rgb(209,213,219); margin-bottom: 16px; border-top-width: 3px; width: 90%;" />
             </td>
           </tr>
 
           <!-- Footer -->
           <tr>
-            <td align="center" style="width: 80%; margin-top: 20px;">
+            <td align="center" style="background-color: #F7F8FA; border-top: 1px solid #E4E7EB; padding: 28px 16px;">
               <table width="100%" cellpadding="0" cellspacing="0">
 
                 <tr>
                   <td align="center">
                     <img
-                      src="https://cdn.maximaumn.id/email/logo.png"
-                      height="70"
+                      src="https://assets.maximaumn.com/femxm/2026-v1/logoMaxima.png"
+                      height="60"
                       alt="MAXIMA Logo"
                     />
                   </td>
@@ -85,33 +77,23 @@
 
                 <tr>
                   <td align="center">
-                    <p style="margin-top: 4px; margin-bottom: 0px; font-size: 16px; line-height: 24px; color: rgb(107,114,128);">
+                    <p style="margin-top: 8px; margin-bottom: 0px; font-size: 14px; letter-spacing: 0.5px; line-height: 22px; color: #000000; font-weight: 600; text-transform: uppercase;">
                       Sail The Seas Of Expression
                     </p>
                   </td>
                 </tr>
 
                 <tr>
-                  <td align="center">
+                  <td align="center" style="padding-top: 16px;">
                     <table cellpadding="0" cellspacing="0" style="display: inline-block;">
                       <tr>
-                        <td style="padding-right: 8px; vertical-align: bottom;">
+                        <td style="padding-right: 10px; vertical-align: bottom;">
                           <a href="#">
                             <img
-                              src="https://react.email/static/instagram-logo.png"
-                              height="36"
-                              width="36"
+                              src="https://assets.maximaumn.com/femxm/2026-v1/instagram.svg"
+                              height="32"
+                              width="32"
                               alt="Instagram"
-                            />
-                          </a>
-                        </td>
-                        <td style="vertical-align: bottom;">
-                          <a href="https://www.tiktok.com/@maximaumn?_t=ZS-8yXPCyJ8WRR&_r=1">
-                            <img
-                              src="https://cdn.maximaumn.id/email/tiktok_icon.png"
-                              height="33"
-                              width="36"
-                              alt="TikTok"
                             />
                           </a>
                         </td>
@@ -121,28 +103,28 @@
                 </tr>
 
                 <tr>
-                  <td align="center">
-                    <p style="margin-top: 8px; margin-bottom: 8px; font-size: 16px; line-height: 24px; font-weight: 600; color: rgb(107,114,128);">
-                      Jalan Scientia Boulevard Gading, Curug Sangereng, Serpong,
+                  <td align="center" style="padding-top: 16px;">
+                    <p style="margin: 0; font-size: 13px; line-height: 20px; color: rgb(107,114,128);">
+                      Jalan Scientia Boulevard Gading, Curug Sangereng, Serpong,<br>
                       Kabupaten Tangerang, Banten 15810
                     </p>
                   </td>
                 </tr>
 
                 <tr>
-                  <td align="center">
+                  <td align="center" style="padding-top: 12px;">
                     <table role="presentation" align="center" cellpadding="0" cellspacing="0" style="display: inline-block;">
                       <tr>
                         <td style="padding-right: 8px; vertical-align: middle;">
                           <img
-                            src="https://cdn.maximaumn.id/email/email_icon.png"
-                            height="24"
-                            width="24"
+                            src="https://assets.maximaumn.com/femxm/2026-v1/mail.svg"
+                            height="20"
+                            width="20"
                             alt="Email Icon"
                           />
                         </td>
                         <td style="vertical-align: middle;">
-                          <p style="margin: 0; font-size: 16px; font-weight: 600; color: rgb(107,114,128); line-height: 24px;">
+                          <p style="margin: 0; font-size: 13px; font-weight: 600; color: rgb(107,114,128); line-height: 20px;">
                             helmsmanmaxima@gmail.com
                           </p>
                         </td>

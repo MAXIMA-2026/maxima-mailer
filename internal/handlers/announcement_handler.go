@@ -8,18 +8,14 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func SendTicket(c *gin.Context) {
-	var req request.TicketRequest
+func sendAnnouncement(c *gin.Context) {
+	var req request.AnnouncementPayload
 
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.BadRequest(c, err.Error())
 		return
 	}
 
-	if err := services.SendTicket(req.ID, req.UserType); err != nil {
-		response.InternalServerError(c, err.Error())
-		return
-	}
+	if err := services.
 
-	response.Success(c, "Registration email sent successfully.", nil)
 }
