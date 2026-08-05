@@ -1,32 +1,22 @@
-// dto/ticket.go
 package request
 
-// InternalTicketPayload — postInternalTicket
 type InternalTicketPayload struct {
-	TicketID  string `json:"ticketId"`
-	QrPayload string `json:"qrPayload"`
+	TicketID string `json:"ticketId"`
 }
 
-// ExternalTicketManualPaymentPayload — manualPaymentExternalTicket
 type ExternalTicketManualPaymentPayload struct {
-	TicketID  string `json:"ticketId"`
-	QrPayload string `json:"qrPayload"`
+	TicketID string `json:"ticketId"`
 }
 
-// ExternalTicketOrderPaidTicket is one ticket within a paid order.
-// An order can produce multiple tickets (order.quantity > 1),
-// each with its own QR.
 type ExternalTicketOrderPaidTicket struct {
-	TicketID  string `json:"ticketId"`
-	QrPayload string `json:"qrPayload"`
+	TicketID string `json:"ticketId"`
 }
 
-// ExternalTicketOrderPaidPayload — materializePaidTickets (Midtrans success path)
 type ExternalTicketOrderPaidPayload struct {
 	OrderID        string                          `json:"orderId"`
 	ExternalUserID string                          `json:"externalUserId"`
-	GrossAmountIdr int64                           `json:"grossAmountIdr"`
-	Quantity       int                             `json:"quantity"`
-	PaidAt         string                          `json:"paidAt"` // ISO 8601 string
+	GrossAmountIdr int64                            `json:"grossAmountIdr"`
+	Quantity       int                              `json:"quantity"`
+	PaidAt         string                           `json:"paidAt"`
 	Tickets        []ExternalTicketOrderPaidTicket `json:"tickets"`
 }
