@@ -7,6 +7,7 @@ import (
 	"mailer-api/internal/dto/request"
 	mailer "mailer-api/internal/mailer/services"
 	"mailer-api/internal/models"
+	"mailer-api/internal/qr"
 	"mailer-api/internal/utils/qrcode"
 )
 
@@ -18,7 +19,12 @@ func SendInternalTicket(payload request.InternalTicketPayload) error {
 		return err
 	}
 
-	qrCode, err := qrcode.GeneratePNG(payload.QrPayload)
+	qrPayload, err := qr.ResolveInternalTicketQrPayload(payload.TicketID)
+	if err != nil {
+		return err
+	}
+
+	qrCode, err := qrcode.GeneratePNG(qrPayload)
 	if err != nil {
 		return err
 	}
@@ -29,13 +35,17 @@ func SendInternalTicket(payload request.InternalTicketPayload) error {
 func SendExternalTicketManualPayment(
 	payload request.ExternalTicketManualPaymentPayload,
 ) error {
-
 	ticket, err := models.GetTicketExternalWithUser(payload.TicketID)
 	if err != nil {
 		return err
 	}
 
-	qrCode, err := qrcode.GeneratePNG(payload.QrPayload)
+	qrPayload, err := qr.ResolveExternalTicketQrPayload(payload.TicketID)
+	if err != nil {
+		return err
+	}
+
+	qrCode, err := qrcode.GeneratePNG(qrPayload)
 	if err != nil {
 		return err
 	}
@@ -60,7 +70,6 @@ func SendExternalTicketManualPayment(
 func SendExternalTicketOrderPaid(
 	payload request.ExternalTicketOrderPaidPayload,
 ) error {
-
 	if len(payload.Tickets) == 0 {
 		return ErrTicketNotFound
 	}
@@ -78,8 +87,15 @@ func SendExternalTicketOrderPaid(
 	items := make([]mailer.ReceiptItem, 0, len(payload.Tickets))
 	qrCodes := make([][]byte, 0, len(payload.Tickets))
 
+	// one ticket per array entry — resolved and decrypted individually,
+	// so an order with quantity > 1 produces one QR image per ticket.
 	for _, ticket := range payload.Tickets {
-		qrCode, err := qrcode.GeneratePNG(ticket.QrPayload)
+		qrPayload, err := qr.ResolveExternalTicketQrPayload(ticket.TicketID)
+		if err != nil {
+			return err
+		}
+
+		qrCode, err := qrcode.GeneratePNG(qrPayload)
 		if err != nil {
 			return err
 		}
