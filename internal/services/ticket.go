@@ -7,8 +7,8 @@ import (
 	"mailer-api/internal/dto/request"
 	mailer "mailer-api/internal/mailer/services"
 	"mailer-api/internal/models"
-	"mailer-api/internal/qr"
 	"mailer-api/internal/utils/qrcode"
+	qr "mailer-api/internal/services/qr"
 )
 
 var ErrTicketNotFound = errors.New("ticket not found for this customer")

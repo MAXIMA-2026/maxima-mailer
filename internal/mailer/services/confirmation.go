@@ -8,6 +8,7 @@ import (
 type PanitiaAcceptanceData struct {
 	BaseData
 	Name string
+	ReferralCode string
 }
 
 type OrganisatorAcceptanceData struct {
@@ -26,6 +27,7 @@ func SendPanitiaAcceptanceEmail(user *models.PanitiaUser) error {
 				Preview: "Accepted",
 			},
 			Name: user.Name,
+			ReferralCode: user.ReferralCode,
 		},
 	)
 }
