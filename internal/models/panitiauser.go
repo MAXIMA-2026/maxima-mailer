@@ -6,16 +6,17 @@ import (
 )
 
 type PanitiaUser struct {
-	ID         string     `gorm:"primaryKey;type:uuid"`
-	NIM        string     `gorm:"column:nim;uniqueIndex;not null"`
-	Name       string     `gorm:"column:name;not null"`
-	Email      string     `gorm:"column:email;uniqueIndex;not null"`
-	Password   string     `gorm:"column:password;not null"`
-	Divisi     string     `gorm:"column:divisi;not null"`
-	IsVerified bool       `gorm:"column:isVerified;not null"`
-	AcceptedAt *time.Time `gorm:"column:acceptedAt"`
-	CreatedAt  time.Time
-	UpdatedAt  time.Time
+	ID         		string     `gorm:"primaryKey;type:uuid"`
+	NIM        		string     `gorm:"column:nim;uniqueIndex;not null"`
+	Name       		string     `gorm:"column:name;not null"`
+	Email      		string     `gorm:"column:email;uniqueIndex;not null"`
+	Password   		string     `gorm:"column:password;not null"`
+	Divisi     		string     `gorm:"column:divisi;not null"`
+	IsVerified 		bool       `gorm:"column:isVerified;not null"`
+	AcceptedAt 		*time.Time `gorm:"column:acceptedAt"`
+	CreatedAt  		time.Time
+	UpdatedAt  		time.Time
+	ReferralCode 	string 		`gorm:"column:referralCode"`
 }
 
 // Override table name
