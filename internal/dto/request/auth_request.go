@@ -6,6 +6,6 @@ type RegistrationPayload struct {
 }
 
 type ForgotPasswordPayload struct {
-	Email string `json:"email"`
-	Token string `json:"token"`
+	Email    string `json:"email"`
+	ResetURL string `json:"resetUrl"`
 }
