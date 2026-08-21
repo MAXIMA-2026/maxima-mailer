@@ -1,14 +1,6 @@
 # maxima-mailer
 
-# API Endpoints
-
-Base URL
-
-```
-/api-mail/v1
-```
-
----
+# API Endpoint
 
 ## Health Check
 
