@@ -1,5 +1,6 @@
 package request
 
 type StateRegistrationPayload struct {
-	StateRegistrationID string `json:"stateRegistrationId"`
+	MahasiswaUserID string `json:"mahasiswaUserId"`
+	StateID         int    `json:"stateId"`
 }

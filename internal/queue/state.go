@@ -13,10 +13,10 @@ func stateRegistrationHandler(raw json.RawMessage) error {
 	if err := json.Unmarshal(raw, &payload); err != nil {
 		return err
 	}
-	if err := services.SendStateRegistration(payload.StateRegistrationID); err != nil {
+	if err := services.SendStateRegistration(payload.MahasiswaUserID, payload.StateID); err != nil {
 		return err
 	}
-	log.Println("State registration email sent successfully for", payload.StateRegistrationID)
+	log.Println("State registration email sent successfully for", payload.MahasiswaUserID, payload.StateID)
 	return nil
 }
 
