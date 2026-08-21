@@ -1,4 +1,3 @@
-# .github/workflows/build-push.yml
 name: build-and-push
 
 on:
@@ -20,8 +19,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ghcr.io/maxima-2026/maxima-mailer
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=dev,enable=${{ github.ref == 'refs/heads/development' }}
+            type=sha,prefix=,format=short
+
       - uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ghcr.io/maxima-2026/maxima-mailer:latest
+          tags: ${{ steps.meta.outputs.tags }}
