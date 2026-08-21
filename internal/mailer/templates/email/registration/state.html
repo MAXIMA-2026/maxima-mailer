@@ -1,0 +1,22 @@
+{{template "base" .}}
+
+{{define "content"}}
+<h2>Halo, {{.Name}}!</h2>
+
+<p>
+  Terima kasih telah melakukan registrasi State MAXIMA 2026.
+</p>
+
+<p>
+  Kamu sudah terdaftar di <strong>{{.StateName}}</strong>, jam
+  <strong>{{.ScheduledAt}}</strong> sampai <strong>{{.EndsAt}}</strong>.
+</p>
+
+<p>
+  <strong>Lokasi:</strong> {{.Location}}
+</p>
+
+<p>
+  Jangan lupa untuk datang ya!
+</p>
+{{end}}
