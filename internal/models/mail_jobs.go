@@ -193,3 +193,39 @@ func MarkJobFailed(jobID string, attempts int, maxAttempts int, errMsg string) e
 		return tx.Create(&event).Error
 	})
 }
+
+// EnqueueMailBatch inserts many jobs (with their "enqueued" events) using
+// batched inserts inside a single transaction. Use this for fan-out sends
+// (e.g. an announcement to 1000 users) instead of calling EnqueueMail in a
+// loop — that would open 1000 separate transactions.
+func EnqueueMailBatch(queue string, payloads []datatypes.JSON) ([]MailJob, error) {
+	jobs := make([]MailJob, len(payloads))
+	now := time.Now()
+	for i, p := range payloads {
+		jobs[i] = MailJob{
+			Queue:   queue,
+			Payload: p,
+			RunAt:   now,
+		}
+	}
+
+	err := config.DB.Transaction(func(tx *gorm.DB) error {
+		if err := tx.CreateInBatches(&jobs, 200).Error; err != nil {
+			return err
+		}
+
+		events := make([]MailJobEvent, len(jobs))
+		for i, j := range jobs {
+			events[i] = MailJobEvent{
+				MailJobID: j.ID,
+				EventType: EventEnqueued,
+			}
+		}
+		return tx.CreateInBatches(&events, 200).Error
+	})
+
+	if err != nil {
+		return nil, err
+	}
+	return jobs, nil
+}

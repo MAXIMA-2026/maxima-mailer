@@ -20,8 +20,8 @@ type MahasiswaUser struct {
 	LineID   string `gorm:"column:lineId;not null;type:varchar(255)"`
 	Password string `gorm:"not null;type:varchar(255)"`
 
-	CreatedAt time.Time `gorm:"not null"`
-	UpdatedAt time.Time `gorm:"not null"`
+	CreatedAt time.Time `gorm:"column:createdAt;not null"`
+	UpdatedAt time.Time `gorm:"column:updatedAt;not null"`
 }
 
 // function to ovveride the default table name
@@ -57,6 +57,18 @@ func GetMahasiswaUserByEmail(email string) (*MahasiswaUser, error) {
 func GetAllMahasiswaUsers() ([]MahasiswaUser, error) {
 	var users []MahasiswaUser
 	result := config.DB.Find(&users)
+	return users, result.Error
+}
+
+// GetMahasiswaUsersByStateID returns every mahasiswa who has a
+// StateRegistration row for the given stateID (i.e. registered/checked
+// in for that specific state/session).
+func GetMahasiswaUsersByStateID(stateID int) ([]MahasiswaUser, error) {
+	var users []MahasiswaUser
+	result := config.DB.
+		Joins("JOIN statesregistrations sr ON sr.\"mahasiswaUserId\" = mahasiswa_users.id").
+		Where("sr.\"stateId\" = ?", stateID).
+		Find(&users)
 	return users, result.Error
 }
 
