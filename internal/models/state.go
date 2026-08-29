@@ -20,14 +20,25 @@ type State struct {
 	UpdatedAt      time.Time
 }
 
-// Override table name
 func (State) TableName() string {
 	return "states"
 }
 
-// Get by ID (read-only, no mutations needed on the mailer side)
+// normalizeTimezone converts the state's timestamps to WIB in-place.
+// The DB stores them with a +0700 offset already, but the Go driver may
+// hand them back in UTC or server-local time — this forces WIB explicitly
+// regardless of what the driver did.
+func (s *State) normalizeTimezone() {
+	s.ScheduledAt = s.ScheduledAt.In(config.WIB)
+	s.EndsAt = s.EndsAt.In(config.WIB)
+}
+
 func GetStateByID(id int) (*State, error) {
 	var s State
 	result := config.DB.First(&s, "id = ?", id)
-	return &s, result.Error
+	if result.Error != nil {
+		return &s, result.Error
+	}
+	s.normalizeTimezone()
+	return &s, nil
 }

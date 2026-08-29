@@ -31,5 +31,17 @@ func GetStateRegistrationByUserAndState(mahasiswaUserID string, stateID int) (*S
 		Preload("MahasiswaUser").
 		Where("\"mahasiswaUserId\" = ? AND \"stateId\" = ?", mahasiswaUserID, stateID).
 		First(&sr)
-	return &sr, result.Error
+	if result.Error != nil {
+		return &sr, result.Error
+	}
+	sr.State.normalizeTimezone()
+	if sr.AbsenAwal != nil {
+		t := sr.AbsenAwal.In(config.WIB)
+		sr.AbsenAwal = &t
+	}
+	if sr.AbsenAkhir != nil {
+		t := sr.AbsenAkhir.In(config.WIB)
+		sr.AbsenAkhir = &t
+	}
+	return &sr, nil
 }
