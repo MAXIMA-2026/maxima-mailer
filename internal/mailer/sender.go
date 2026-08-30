@@ -1,6 +1,8 @@
 package mailer
 
 import (
+	"context"
+
 	"mailer-api/internal/config"
 
 	"github.com/resend/resend-go/v2"
@@ -12,6 +14,9 @@ func SendEmail(
 	html string,
 	attachments ...[]Attachment,
 ) error {
+	if err := limiter.Wait(context.Background()); err != nil {
+		return err
+	}
 
 	params := &resend.SendEmailRequest{
 		From:    "MAXIMA 2026 <noreply@mail.maximaumn.com>",

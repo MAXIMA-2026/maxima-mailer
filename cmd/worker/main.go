@@ -30,5 +30,6 @@ func main() {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	workers.StartPool(ctx, workerCount)
+	go workers.StartPool(ctx, workerCount)
+	workers.StartReminderCron(ctx, 15, 40) // blocks here, keeps main alive
 }
