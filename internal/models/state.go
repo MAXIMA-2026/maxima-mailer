@@ -42,3 +42,22 @@ func GetStateByID(id int) (*State, error) {
 	s.normalizeTimezone()
 	return &s, nil
 }
+
+// GetStatesScheduledOnDate returns every state whose scheduledAt falls
+// within the given calendar day, in WIB.
+func GetStatesScheduledOnDate(date time.Time) ([]State, error) {
+	startOfDay := time.Date(date.Year(), date.Month(), date.Day(), 0, 0, 0, 0, config.WIB)
+	endOfDay := startOfDay.Add(24 * time.Hour)
+
+	var states []State
+	result := config.DB.
+		Where("\"scheduledAt\" >= ? AND \"scheduledAt\" < ?", startOfDay, endOfDay).
+		Find(&states)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	for i := range states {
+		states[i].normalizeTimezone()
+	}
+	return states, nil
+}

@@ -1,0 +1,20 @@
+{{template "base" .}}
+
+{{define "content"}}
+<h2>Halo, {{.Name}}!</h2>
+
+<p>
+  Ini pengingat bahwa kamu terdaftar untuk sesi berikut, yang akan berlangsung <strong>besok</strong>:
+</p>
+
+<p>
+  <strong>{{.StateName}}</strong><br>
+  🕒 {{.ScheduledAt}}<br>
+  📍 {{.Location}}
+</p>
+
+<p>
+  Jangan lupa datang tepat waktu ya!
+</p>
+
+{{end}}

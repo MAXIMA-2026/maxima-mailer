@@ -10,10 +10,6 @@ import (
 	"github.com/joho/godotenv"
 )
 
-/*
-	Base On Current Settings this worker accepted 3 workers at max (using goroutine)
-*/
-
 func main() {
 	if err := godotenv.Load(); err != nil {
 		log.Println("Warning: .env file not found, using environment variables")
@@ -27,8 +23,14 @@ func main() {
 		log.Fatal("No valid worker count!")
 	}
 
+	reminderHour, reminderMinute, err := config.GetReminderTime()
+	if err != nil {
+		log.Fatal("No valid reminder time!")
+	}
+
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	workers.StartPool(ctx, workerCount)
+	go workers.StartPool(ctx, workerCount)
+	workers.StartReminderCron(ctx, reminderHour, reminderMinute) // blocks here, keeps main alive
 }
